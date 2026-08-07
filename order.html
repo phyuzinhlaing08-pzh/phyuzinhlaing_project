@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order & Payment - Wooly Love</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="order-style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-container">
+         <a href="index.html" class="logo">
+            <img src="wooly love logo.png" alt="Wooly Love Logo" class="logo-img">
+            <div>
+                Wooly Love
+                <span>Handmade Accessories</span>
+            </div>
+        </a>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="care.html">Care Tips</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="checkout-page">
+      <section class="checkout-hero">
+        <p class="eyebrow">Secure checkout</p>
+        <h1>Complete Your Order</h1>
+        <p>
+          Fill in your delivery details, choose a payment method, and confirm
+          your handmade item.
+        </p>
+      </section>
+
+      <section class="process-section" aria-labelledby="process-title">
+        <h2 id="process-title">How Your Order Works</h2>
+        <div class="process-chart">
+          <div class="process-step">
+            <span>1</span><i class="fa-solid fa-bag-shopping"></i>
+            <h3>Select Item</h3>
+            <p>Choose your favourite handmade product.</p>
+          </div>
+          <i class="fa-solid fa-arrow-right process-arrow"></i>
+          <div class="process-step">
+            <span>2</span><i class="fa-solid fa-address-card"></i>
+            <h3>Enter Details</h3>
+            <p>Provide your contact and delivery address.</p>
+          </div>
+          <i class="fa-solid fa-arrow-right process-arrow"></i>
+          <div class="process-step">
+            <span>3</span><i class="fa-solid fa-wallet"></i>
+            <h3>Choose Payment</h3>
+            <p>Pay by wallet or choose cash on delivery.</p>
+          </div>
+          <i class="fa-solid fa-arrow-right process-arrow"></i>
+          <div class="process-step">
+            <span>4</span><i class="fa-solid fa-circle-check"></i>
+            <h3>Confirmation</h3>
+            <p>We verify the order and arrange delivery.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkout-layout">
+        <form id="order-form" class="checkout-card order-form">
+          <div class="card-heading">
+            <span class="heading-icon"
+              ><i class="fa-solid fa-truck-fast"></i
+            ></span>
+            <div>
+              <h2>Delivery Information</h2>
+              <p>Please enter accurate information for delivery.</p>
+            </div>
+          </div>
+
+          <div class="form-grid two-columns">
+            <div class="form-field">
+              <label for="first-name">First Name *</label
+              ><input
+                id="first-name"
+                name="firstName"
+                type="text"
+                placeholder="First name"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="last-name">Last Name *</label
+              ><input
+                id="last-name"
+                name="lastName"
+                type="text"
+                placeholder="Last name"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-grid two-columns">
+            <div class="form-field">
+              <label for="phone">Phone Number *</label
+              ><input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="09xxxxxxxxx"
+                pattern="[0-9+ ]{7,15}"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="township">Township / City *</label
+              ><input
+                id="township"
+                name="township"
+                type="text"
+                placeholder="e.g. Dawei"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="address">Full Delivery Address *</label
+            ><textarea
+              id="address"
+              name="address"
+              rows="4"
+              placeholder="House number, street, ward, township and city"
+              required
+            ></textarea>
+          </div>
+          <div class="form-field">
+            <label for="note">Order Note <span>(optional)</span></label
+            ><textarea
+              id="note"
+              name="note"
+              rows="3"
+              placeholder="Colour request, preferred delivery time, gift note, etc."
+            ></textarea>
+          </div>
+
+          <div class="section-divider"></div>
+          <div class="card-heading compact">
+            <span class="heading-icon"
+              ><i class="fa-solid fa-credit-card"></i
+            ></span>
+            <div>
+              <h2>Payment Method</h2>
+              <p>Select one method to view its payment instructions.</p>
+            </div>
+          </div>
+
+          <div class="payment-options">
+            <label class="payment-option active"
+              ><input type="radio" name="payment" value="kpay" checked /><span
+                class="payment-logo"
+                >K</span
+              ><span
+                ><strong>KBZPay</strong
+                ><small>Mobile wallet transfer</small></span
+              ><i class="fa-solid fa-circle-check check-icon"></i
+            ></label>
+            <label class="payment-option"
+              ><input type="radio" name="payment" value="wave" /><span
+                class="payment-logo wave-logo"
+                >W</span
+              ><span
+                ><strong>Wave Pay</strong
+                ><small>Mobile wallet transfer</small></span
+              ><i class="fa-solid fa-circle-check check-icon"></i
+            ></label>
+            <label class="payment-option"
+              ><input type="radio" name="payment" value="aya" /><span
+                class="payment-logo aya-logo"
+                >A</span
+              ><span
+                ><strong>AYA Pay</strong
+                ><small>Mobile wallet transfer</small></span
+              ><i class="fa-solid fa-circle-check check-icon"></i
+            ></label>
+            <label class="payment-option"
+              ><input type="radio" name="payment" value="cod" /><span
+                class="payment-logo cod-logo"
+                ><i class="fa-solid fa-money-bill-wave"></i></span
+              ><span
+                ><strong>Cash on Delivery</strong
+                ><small>Pay when your order arrives</small></span
+              ><i class="fa-solid fa-circle-check check-icon"></i
+            ></label>
+          </div>
+
+          <div
+            id="payment-details"
+            class="payment-details"
+            aria-live="polite"
+          ></div>
+
+          <div id="transfer-fields" class="transfer-fields">
+            <div class="form-grid two-columns">
+              <div class="form-field">
+                <label for="sender-phone">Sender Phone Number *</label
+                ><input
+                  id="sender-phone"
+                  name="senderPhone"
+                  type="tel"
+                  placeholder="Payment account phone"
+                />
+              </div>
+              <div class="form-field">
+                <label for="transaction-id">Transaction ID *</label
+                ><input
+                  id="transaction-id"
+                  name="transactionId"
+                  type="text"
+                  placeholder="Enter transaction number"
+                />
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <aside class="checkout-card summary-card">
+          <h2>Order Summary</h2>
+          <div class="selected-product">
+            <img
+              id="product-image"
+              src="Daisy mini bag.png"
+              alt="Selected product"
+            />
+            <div>
+              <h3 id="product-name">Daisy Mini Bag</h3>
+              <p id="product-unit-price">25,000 MMK each</p>
+            </div>
+          </div>
+          <div class="quantity-control">
+            <span>Quantity</span>
+            <div>
+              <button
+                type="button"
+                id="minus-btn"
+                aria-label="Decrease quantity"
+              >
+                −</button
+              ><input
+                id="quantity"
+                type="number"
+                min="1"
+                max="10"
+                value="1"
+                aria-label="Quantity"
+              /><button
+                type="button"
+                id="plus-btn"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div class="price-list">
+            <div>
+              <span>Subtotal</span><strong id="subtotal">25,000 MMK</strong>
+            </div>
+            <div>
+              <span>Delivery Fee</span
+              ><strong id="delivery-fee">3,000 MMK</strong>
+            </div>
+          </div>
+          <div class="total-row">
+            <span>Total</span><strong id="total">28,000 MMK</strong>
+          </div>
+          <button class="place-order-btn" type="submit" form="order-form">
+            <i class="fa-solid fa-lock"></i> Place Order
+          </button>
+          <p class="secure-note">
+            <i class="fa-solid fa-shield-halved"></i> Your order information is
+            handled securely.
+          </p>
+          <a class="continue-shopping" href="shop.html"
+            ><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a
+          >
+        </aside>
+      </section>
+    </main>
+
+    <div id="success-modal" class="modal" aria-hidden="true">
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="success-title"
+      >
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h2 id="success-title">Order Submitted!</h2>
+        <p>
+          Your order request has been recorded. Wooly Love will contact you to
+          confirm delivery and payment.
+        </p>
+        <button id="close-modal" type="button">Back to Shop</button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-col">
+          <h3>Wooly Love</h3>
+          <p>
+            Every stitch tells a story. Handmade accessories created with love
+            and care.
+          </p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/" class="icon-link"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/" class="icon-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/" class="icon-link"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="care.html">Care Tips</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact Info</h3>
+          <p><i class="fa-solid fa-location-dot"></i> Dawei, Myanmar</p>
+          <p><i class="fa-solid fa-phone"></i> (+95) 755 009 394</p>
+          <p><i class="fa-solid fa-envelope"></i> woolylove@gmail.com</p>
+        </div>
+
+        <div class="footer-newsletter">
+    <h3>Newsletter</h3>
+    <p>
+        Join the Wooly Love family and be the first to discover our latest
+        handmade crochet collections, exclusive offers, and special updates.
+    </p>
+
+    <form class="newsletter-form" onsubmit="alert('Thank you! Your message has been sent successfully.');">
+        <input type="email" placeholder="Enter Your Email" required>
+        <button type="submit">Join</button>
+    </form>
+</div>
+
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Wooly Love. Designed by Phyu Zin Hlaing.
+      </div>
+    </footer>
+
+    <script src="order.js"></script>
+  </body>
+</html>

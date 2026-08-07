@@ -1,0 +1,1467 @@
+/* Wooly Love - OTHM Level 3 Assignment Theme */
+
+/* =====================================================================
+   TABLE OF CONTENTS  (search for the section name to jump to it)
+   ---------------------------------------------------------------------
+   1.  GLOBAL VARIABLES & RESET .......... ALL PAGES
+   2.  HEADER / NAVIGATION ................ ALL PAGES
+   3.  HOME HERO SLIDER ................... index.html only
+   4.  BUTTONS (generic .btn) ............. shared, reusable
+   5.  PRODUCT SECTION & GRID ............. index.html + shop.html
+   6.  FEATURES BAR ........................ index.html only
+   7.  CONTACT PAGE ......................... contact.html only
+   8.  FORM CONTROL (generic) .............. shared, reusable
+   9.  CARE TIPS PAGE ....................... care.html only
+   10. PRODUCT DETAIL PAGE ................. product-details.html (not yet supplied)
+   11. ABOUT US PAGE ......................... about.html only
+       11a. About Story
+       11b. Our Story (collage + text)
+       11c. Our Design (mirrored collage + text)
+       11d. About Hero
+       11e. Our Mission
+       11f. Palette / Materials Swatches
+       11g. About Closing CTA
+       11h. About Page Responsive (768px)
+   12. ORDER NOW BUTTON ..................... shop.html only
+   13. FOOTER ................................. ALL PAGES
+   14. GLOBAL MOBILE RESPONSIVE ............. ALL PAGES (992 / 768 / 480px)
+   =====================================================================
+*/
+
+/* =====================================================================
+   1. GLOBAL VARIABLES & RESET
+   Used in: ALL PAGES (index, shop, about, care, contact, order)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-color: #596f53;     /* Sage Green (အစိမ်းရောင်) */
+    --primary-hover: #455740;     /* Darker Sage */
+    --bg-cream: #f9f6f0;          /* Aesthetic Warm Cream (နောက်ခံ ကရင်မ်ရောင်) */
+    --bg-white: #ffffff;
+    --text-dark: #3a3f38;         /* Deep Charcoal Green */
+    --text-muted: #6e776a;        /* Olive Muted Grey */
+    --border-color: #e3ded6;      /* Soft Nude Border */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #eef1ea 0%, var(--bg-cream) 45%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* =====================================================================
+   2. HEADER / NAVIGATION
+   Used in: ALL PAGES (the same .main-header markup is repeated on every page)
+   ===================================================================== */
+.main-header {
+    background-color: var(--primary-color); /* အစိမ်းရောင် နောက်ခံ */
+    padding: 15px 6%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo Styling */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* ပုံနဲ့ စာသားကြား အကွာအဝေး */
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #f9f6f0; /* စာသား ကရင်မ်ရောင် */
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo div {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #e3ded6; /* စာသားအသေးကို အစိမ်းနုရောင်စပ် */
+}
+
+/* စာသားဘေးက Logo ပုံအတွက် အရွယ်အစား */
+.logo-img {
+    height: 80px; /* စိမ်းစိုစို Header ထဲမှာ အံကိုက်ဖြစ်မယ့် အမြင့် */
+    width: auto;  /* အချိုးအစား မပျက်စေရန် */
+    object-fit: contain;
+    border-radius: 5px; /* ပုံလေး ပိုလှသွားအောင် အနားလေးတွေကို အနည်းငယ် ဝိုင်းပေးထားခြင်း */
+}
+
+/* Navigation Menu */
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #d1dad0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+/* Hover & Active State */
+nav ul li a:hover, nav ul li a.active {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff; /* အဖြူရောင် လိုင်းလေး ပေါ်ပါမယ် */
+}
+
+/* Right Section (Shipping Text + Icons) */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.shipping-text {
+    font-size: 0.75rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.15); /* စာသားလေး ပေါ်လွင်အောင် ခံထားတဲ့ ဘောင်မှိန်မှိန်လေး */
+    padding: 4px 12px;
+    border-radius: 15px;
+}
+
+.header-icons a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+}
+
+.header-icons a:hover {
+    opacity: 0.8;
+}
+
+/* =====================================================================
+   3. HOME HERO SLIDER
+   Used in: index.html only (.hero-slider, .hero-title, .shop-now-btn, etc.)
+   ===================================================================== */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 550px; 
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.slide-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 10%; 
+    transform: translateY(-50%);
+    z-index: 2;
+    max-width: 500px;
+}
+
+/* ၁။ Handmade with love စာသားအရောင် (အစိမ်းနုဖျော့) */
+.tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #605f5f; 
+    display: block;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #546e55; 
+    line-height: 1.2;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 1rem;
+    color: #605f5f; 
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.shop-now-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #546e55; 
+    color: #ffffff; 
+    padding: 12px 30px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 30px; 
+    transition: background 0.3s ease;
+}
+
+.shop-now-btn:hover {
+    background-color: #3e523f; 
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(84, 110, 85, 0.6); 
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background 0.3s;
+}
+
+.shop-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:60%;
+    margin:15px auto;
+    padding:12px 0;
+    background:#5E7158;
+    color:#fff;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:15px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.shop-btn:hover{
+    background:#4B5E49;
+}
+
+.shop-btn .arrow{
+    font-size:20px;
+    transition:0.3s;
+}
+
+.shop-btn:hover .arrow{
+    transform:translateX(5px);
+}
+
+/* =====================================================================
+   4. BUTTONS (generic .btn / .btn-secondary)
+   Used in: shared/reusable classes, available to any page that needs them
+   ===================================================================== */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: 25px;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* =====================================================================
+   5. PRODUCT SECTION & GRID
+   Used in: index.html (Featured Products preview) AND shop.html (full
+   12-item catalogue) — both pages share .product-grid / .product-card
+   ===================================================================== */
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 0 2%;
+}
+
+.product-card{
+    background: #FFFBF7;
+    border: 2px solid #DCCDBD;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(89,111,83,.12);
+    transition: .3s;
+}
+
+.product-card:hover{
+    border-color:#596F53;
+    transform: translateY(-6px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.product-card .price {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.spacer-40 {
+    height: 40px;
+    display: block; /* နေရာလွတ် သေချာပေါ်စေရန် */
+}
+
+/* =====================================================================
+   6. FEATURES BAR
+   Used in: index.html only (Handmade / Premium Materials / Perfect Gift /
+   Fast Delivery strip beneath Featured Products)
+   ===================================================================== */
+.features-bar{
+    display:flex;
+    justify-content:space-between;
+    background:#f3eee4;
+    padding:30px 8%;
+    border-top:1px solid #ddd;
+    border-bottom:1px solid #ddd;
+}
+
+.feature-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    width:24%;
+    padding-right:20px;
+    border-right:1px solid #ddd;
+}
+
+.feature-item:last-child{
+    border-right:none;
+}
+
+.feature-item i{
+    font-size:28px;
+    color:#596f53;
+}
+
+.feature-text h4{
+    margin:0;
+    font-size:16px;
+}
+
+.feature-text p{
+    margin-top:5px;
+    font-size:13px;
+    color:#777;
+}
+
+/* =====================================================================
+   7. CONTACT PAGE
+   Used in: contact.html only (enquiry form, contact-details list, map box)
+   Note: this page's own 768px responsive block sits right below it.
+   ===================================================================== */
+
+.contact-text{
+    max-width:650px;
+    margin:15px auto 40px;
+    text-align:center;
+    color:#666;
+    font-size: 0.95rem;
+    line-height:1.8;
+}
+
+.contact-section{
+    padding:60px 8%;
+}
+
+.contact-container{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+}
+
+/* Left Form */
+
+.contact-form-box{
+    flex:1;
+    background:#f3eee4;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#596f53;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    background:#fff;
+    font-size:15px;
+    transition:.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    outline:none;
+    border-color:#596f53;
+    box-shadow:0 0 8px rgba(89,111,83,.2);
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    background:#596f53;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:#455740;
+}
+
+/* Right Side */
+
+.map-section{
+    flex:1;
+}
+
+/* Contact Info */
+
+.contact-details{
+    background:#F9F6F0;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.detail-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.detail-item:last-child{
+    border-bottom:none;
+}
+
+.detail-item i{
+    width:45px;
+    height:45px;
+    background:#596f53;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+    flex-shrink:0;
+}
+
+.detail-item h4{
+    margin:0;
+    color:#596f53;
+    font-size:16px;
+}
+
+.detail-item p{
+    margin:5px 0 0;
+    color:#666;
+    font-size:14px;
+}
+
+/* Google Map */
+
+.contact-map-box{
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.contact-map-box iframe{
+    width:100%;
+    height:280px;
+    border:0;
+}
+
+/* =====================================================================
+   8. FORM CONTROL (generic)
+   Used in: shared/reusable utility class, intended for forms outside the
+   contact form (e.g. order.html's checkout form via order-style.css)
+   ===================================================================== */
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* --- Contact page responsive (768px) — contact.html only --- */
+/* Mobile Screen ဖုန်းများအတွက် Responsive ပြင်ဆင်ချက် */
+@media (max-width: 768px) {
+    .contact-container,
+    .contact-form-box,
+    .contact-map-box {
+        display: block;
+        width: 100%;
+    }
+
+    .contact-form-box {
+        border-radius: 8px 8px 0 0;
+    }
+
+    .contact-map-box {
+        border-radius: 0 0 8px 8px;
+    }
+
+    .contact-map-box iframe {
+        min-height: 350px; /* ဖုန်းပေါ်မှာ မြေပုံအမြင့်ကို နည်းနည်းလျှော့ချခြင်း */
+        border-radius: 0 0 8px 8px;
+    }
+}
+
+/* =====================================================================
+   9. CARE TIPS PAGE
+   Used in: care.html only (care-card list, care-image, closing brand quote)
+   Note: this page's own 768px responsive block sits below, near line ~700.
+   ===================================================================== */
+.care-section{
+    padding:80px 8%;
+}
+
+.care-heading{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.care-heading h1{
+    font-family: 'Playfair Display', serif;
+    font-size:42px;
+    color:#5c6f53;
+    margin-bottom:10px;
+}
+
+.care-heading p{
+    color:#777;
+    font-size:18px;
+}
+
+.care-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:60px;
+}
+
+.care-image{
+    flex:1;
+}
+
+.care-image img{
+    width:100%;
+    max-width:500px;
+    border-radius:20px;
+}
+
+.care-list{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.care-card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background: #fff;
+    border: 2px solid #d9d2c7;
+    border-radius: 20px;
+    padding:18px 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.care-card:hover{
+    border-color: #596f53;   /* Sage Green */
+    box-shadow: 0 8px 20px rgba(89,111,83,0.18);
+    transform: translateY(-5px);
+}
+
+.icon{
+    width:70px;
+    height:70px;
+    background:#f8efe7;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.icon i{
+    font-size:30px;
+    color:#6b7b59;
+}
+
+.text{
+    border-left:2px dashed #e5d6c7;
+    padding-left:18px;
+}
+
+.text h3{
+    margin-bottom:8px;
+    color:#5c6f53;
+    font-size:22px;
+}
+
+.text p{
+    color:#666;
+    line-height:1.6;
+    font-size:15px;
+}
+
+.care-note{
+    max-width:850px;
+    margin:70px auto 0;
+    text-align:center;
+}
+
+.care-note h2{
+    color:#5c6f53;
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+.care-note p{
+    color:#666;
+    line-height:1.8;
+    font-size:17px;
+}
+
+
+/* --- Care Tips page responsive (768px) — care.html only --- */
+
+@media(max-width:768px){
+
+    .care-container{
+        flex-direction:column;
+        gap:30px;
+    }
+
+    .care-image img{
+        max-width:100%;
+    }
+
+    .care-heading h1{
+        font-size:32px;
+    }
+
+    .care-note h2{
+        font-size:26px;
+    }
+
+}
+
+/* =====================================================================
+   10. PRODUCT DETAIL PAGE
+   Used in: product-details.html — this page was not supplied for review,
+   so these rules could not be checked against real markup.
+   ===================================================================== */
+.detail-info {
+    width: 48%;
+}
+
+.detail-info h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.detail-info .price {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* =====================================================================
+   11. ABOUT US PAGE
+   Used in: about.html only. Sub-sections below (11a–11h) all belong
+   to this one page.
+   ===================================================================== */
+
+/* --- 11a. About Story: page wrapper + base heading/paragraph styles --- */
+.about-page{
+    width:90%;
+    margin:auto;
+    padding:80px 0 20px;
+}
+
+/* Heading */
+.about-page h2{
+    font-size:38px;
+    color:#596f53;
+    margin-bottom:20px;
+    font-family:'Playfair Display', serif;
+}
+
+/* Paragraph */
+.about-page p{
+    color:#666;
+    font-size:17px;
+    line-height:1.8;
+}
+
+
+/* --- 11b. Our Story (photo collage + text) — about.html --- */
+
+.story-section{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:70px;
+    align-items:center;
+    margin-bottom:80px;
+}
+
+.story-text{
+    text-align:left;
+}
+
+.story-text p{
+    max-width:none;
+    margin:0;
+}
+
+.story-collage{
+    position:relative;
+    height:400px;
+}
+
+.collage-img{
+    position:absolute;
+    object-fit:cover;
+    border-radius:16px;
+    border:6px solid var(--bg-white);
+    box-shadow:0 14px 30px rgba(58,63,56,0.15);
+}
+
+.collage-main{
+    width:78%;
+    height:320px;
+    top:0;
+    left:0;
+    transform:rotate(-3deg);
+    z-index:1;
+}
+
+.collage-accent{
+    width:55%;
+    height:220px;
+    bottom:0;
+    right:0;
+    transform:rotate(3deg);
+    z-index:2;
+}
+
+
+/* --- 11c. Our Design (mirrored text + collage) — about.html --- */
+
+.design-section{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.design-text{
+    text-align:left;
+}
+
+.design-text p{
+    max-width:none;
+    margin:0 0 10px;
+}
+
+.design-collage{
+    position:relative;
+    height:400px;
+}
+
+.design-collage .collage-main{
+    left:auto;
+    right:0;
+}
+
+.design-collage .collage-accent{
+    right:auto;
+    left:0;
+}
+
+
+/* --- 11d. About Hero (intro heading + value badges) — about.html --- */
+
+.about-hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 70px;
+}
+
+.about-hero .eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.about-hero h1{
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: #66775d;
+    margin: 0 0 22px;
+}
+
+.about-hero p{
+    margin-bottom:30px;
+}
+
+.value-badges{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.value-badges span{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background-color:rgba(89,111,83,0.08);
+    color:var(--primary-hover);
+    padding:9px 22px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:0.3px;
+}
+
+.value-badges span::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background-color:var(--primary-color);
+}
+
+/* --- 11e. Our Mission — about.html --- */
+
+.mission-section{
+    max-width: 900px;
+    margin: 80px auto;
+    display: flex;
+    flex-direction: column;   /* ပုံကို အောက်ပို့ */
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+.mission-text{
+    max-width: 700px;
+}
+
+.mission-text h2{
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.mission-text p{
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+.mission-image{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.mission-image img{
+    width: 100%;
+    max-width: 700px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+
+/* --- 11f. Palette / Materials Swatches — about.html (currently only
+   referenced inside .about-cta below; no swatch markup was found in the
+   about.html supplied, so this may be for a future section) --- */
+
+.palette-row{
+    width:52%;
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+    gap:30px;
+    padding-left:45px;
+    border-left:1px solid #e6ddd4;
+    margin-top:0;
+}
+
+.swatch{
+    text-align:center;
+}
+
+.swatch .dot{
+    display:block;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    margin:0 auto 12px;
+    border:1px solid rgba(0,0,0,.08);
+}
+
+.swatch span:last-child{
+    display:block;
+    font-size:13px;
+    color:var(--text-muted);
+}
+
+
+/* --- 11g. About Closing CTA — about.html (no matching .about-cta markup
+   was found in the about.html supplied; kept here in case it is added later) --- */
+
+.about-cta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fbf8f3;
+    border-radius:35px;
+    padding:45px 60px;
+    margin-top:60px;
+    gap:50px;
+}
+
+.cta-content{
+    width:48%;
+    text-align:center;
+}
+
+.about-cta .cta-content h2{
+    font-family:'Playfair Display', serif;
+    font-size:2rem;
+    font-weight:700;
+    color:#596f53;
+    line-height:1.2;
+    margin-bottom:15px;
+}
+
+.about-cta .cta-content p{
+    font-size:16px;
+    color:#777;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+.about-cta .btn{
+    display:inline-block;
+    padding:12px 32px;
+    border-radius:30px;
+}
+
+
+/* --- 11h. About Page Responsive (768px) — about.html only --- */
+
+@media(max-width:768px){
+
+.story-section,
+.design-section{
+    grid-template-columns:1fr;
+    gap:35px;
+    margin-bottom:80px;
+}
+
+.story-collage,
+.design-collage{
+    height:300px;
+    order:1;
+}
+
+.mission-image img{
+    height:300px;
+}
+
+.story-text,
+.design-text{
+    order:2;
+    text-align:center;
+}
+
+.story-text p,
+.design-text p{
+    max-width:600px;
+    margin:0 auto;
+}
+
+.about-hero h1{
+    font-size:30px;
+}
+
+.about-cta{
+    flex-direction:column;
+    gap:25px;
+}
+
+.cta-content{
+    text-align:center;
+}
+
+.about-cta .palette-row{
+    justify-content:center;
+}
+}
+
+/* =====================================================================
+   12. ORDER NOW BUTTON
+   Used in: shop.html only (.order-now-btn on each of the 12 product
+   cards, linking to order.html)
+   ===================================================================== */
+.order-now-btn {
+    display: inline-block;
+    background-color: #556b52;       /* Sage Green အရောင် */
+    color: #ffffff;
+    text-decoration: none;           /* Link မျဉ်းတားကို ဖျောက်ရန် */
+    padding: 10px 24px;
+    margin-top: 15px;                /* စျေးနှုန်းနှင့် ကွာဝေးစေရန် */
+    margin-bottom: 10px;
+    border-radius: 25px;             /* ခလုတ်ဘေးထောင့်ဝိုင်းဝိုင်းလေး */
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+/* Mouse တင်လိုက်တဲ့အခါ (Hover Effect) */
+.order-now-btn:hover {
+    background-color: #435441;       /* အရောင်ရင့်သွားမည် */
+    transform: translateY(-2px);     /* အပေါ်သို့ အနည်းငယ် ကြွတက်လာမည် */
+}
+
+/* နှိပ်လိုက်တဲ့အခါ (Active Effect) */
+.order-now-btn:active {
+    transform: scale(0.95);          /* ခလုတ်လေး ချိုင့်ဝင်သွားသလို ခံစားရစေရန် */
+}
+
+/* =====================================================================
+   13. FOOTER
+   Used in: ALL PAGES (the same footer markup, including the newsletter
+   form, is repeated on every page)
+   ===================================================================== */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 40px 8% 20px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col:first-child {
+    margin-right: 50px;
+}
+
+.footer-newsletter {
+    flex: 1.3;
+}
+
+.footer-col h3 {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.footer-col p{
+    margin-bottom: 20px;
+    color:#d1dad0 ;
+}
+
+.footer-col ul li a {
+    color: #d1dad0;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s;
+    line-height: 1.8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.85rem;
+    color: #d1dad0;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.icon-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #4a5d4e;
+    color: #ffffff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.icon-link:hover {
+    background-color: #354438;
+    transform: translateY(-3px);
+}
+
+/* Newsletter */
+.footer-newsletter h3 {
+    color: #fff;
+    font-size: 17px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.footer-newsletter p {
+    color: #d1dad0;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.newsletter-form {
+    display: flex;
+    width: 100%;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 13px 15px;
+    border: none;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+    border-radius: 4px 0 0 4px;
+}
+
+.newsletter-form button {
+    padding: 13px 22px;
+    border: none;
+    background-color: #4a5d4e !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+    transition: 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #354438 !important;
+}
+
+/* =====================================================================
+   14. GLOBAL MOBILE RESPONSIVE FIXES
+   Used in: ALL PAGES — index, shop, care, about, contact, and order
+   (order.html also links this stylesheet, so its shared header/nav/
+   footer/newsletter-form inherit these breakpoints too; order.html's
+   own checkout-specific layout is handled separately in order-style.css)
+   ===================================================================== */
+
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-bar {
+        flex-wrap: wrap;
+        row-gap: 20px;
+    }
+
+    .feature-item {
+        width: 48%;
+        border-right: none;
+    }
+}
+
+@media (max-width: 768px) {
+    /* --- Header & Navigation --- */
+    .header-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo-img {
+        height: 55px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    nav ul li {
+        margin: 0;
+    }
+
+    /* --- Hero Banner --- */
+    .hero-slider {
+        height: auto;
+        min-height: 420px;
+        padding: 60px 0;
+    }
+
+    .slide-content {
+        left: 6%;
+        right: 6%;
+        max-width: 90%;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.1rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .shop-now-btn {
+        margin: 0 auto;
+    }
+
+    /* --- Product Grid --- */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 0 4%;
+    }
+
+    .product-card img {
+        height: 160px;
+    }
+
+    /* --- Features Bar --- */
+    .features-bar {
+        flex-direction: column;
+        padding: 25px 6%;
+    }
+
+    .feature-item {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 15px 0;
+    }
+
+    .feature-item:last-child {
+        border-bottom: none;
+    }
+
+    /* --- Footer --- */
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-col:first-child {
+        margin-right: 0;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+        border-radius: 6px;
+    }
+
+    .newsletter-form button {
+        margin-top: 10px;
+    }
+
+    /* --- About Page --- */
+    .about-page {
+        padding: 50px 0;
+    }
+
+    .about-page h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 1.7rem;
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+    }
+}
